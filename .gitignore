@@ -1,0 +1,14 @@
+
+node_modules/
+**/node_modules/
+
+.env
+.env.*
+!.env.example
+
+dist/
+build/
+.vercel/
+
+backend/uploads/
+.DS_Store

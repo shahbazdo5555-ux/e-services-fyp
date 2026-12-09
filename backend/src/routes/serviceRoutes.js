@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import { listServices,getService,getMyServices,createService,updateService,deleteService,setServiceImage } from '../controllers/serviceController.js';
+import { authenticate } from '../middleware/authenticate.js';
+import { authorize } from '../middleware/authorize.js';
+import { serviceImage } from '../middleware/uploadImage.js';
+const r=Router();
+r.get('/',listServices);r.get('/mine',authenticate,authorize('provider'),getMyServices);r.get('/:id',getService);
+r.post('/',authenticate,authorize('provider'),createService);r.post('/:id/image',authenticate,authorize('provider'),serviceImage,setServiceImage);
+r.put('/:id',authenticate,authorize('provider'),updateService);r.delete('/:id',authenticate,authorize('provider'),deleteService);
+export default r;

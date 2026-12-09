@@ -1,0 +1,3 @@
+import {pool} from '../config/database.js';import {ok,fail} from '../utils/response.js';
+export async function listNotifications(req,res,next){try{const [r]=await pool.execute('SELECT * FROM notifications WHERE user_id=? ORDER BY notification_id DESC',[req.user.user_id]);ok(res,r);}catch(e){next(e);}}
+export async function markRead(req,res,next){try{const [r]=await pool.execute('UPDATE notifications SET is_read=1 WHERE notification_id=? AND user_id=?',[req.params.id,req.user.user_id]);if(!r.affectedRows)return fail(res,'Notification not found',404);ok(res,null,'Notification marked as read');}catch(e){next(e);}}
