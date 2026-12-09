@@ -12,3 +12,4 @@ build/
 
 backend/uploads/
 .DS_Store
+backend/certs/
