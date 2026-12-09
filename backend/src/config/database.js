@@ -2,9 +2,11 @@
 import mysql from 'mysql2/promise';
 import fs from 'node:fs';
 
-const caCertificate = fs.readFileSync(
-  new URL('../../certs/ca.pem', import.meta.url)
-);
+const caCertificatePath =
+  process.env.DB_SSL_CA_PATH ||
+  new URL('../../certs/ca.pem', import.meta.url);
+
+const caCertificate = fs.readFileSync(caCertificatePath);
 
 export const pool = mysql.createPool({
   host: process.env.DB_HOST,
